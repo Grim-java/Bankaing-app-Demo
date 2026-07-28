@@ -1,0 +1,18 @@
+<project>
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.bankaing</groupId>
+    <artifactId>BankaingApplication</artifactId>
+    <version>1.0.0</version>
+
+    <packaging>pom</packaging>
+
+    <modules>
+        <module>account-service</module>
+        <module>transaction-service</module>
+        <module>payment-service</module>
+        <module>notification-service</module>
+        <module>frauddetection-service</module>
+        <module>ApiGateway</module>
+    </modules>
+</project>

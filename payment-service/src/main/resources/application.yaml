@@ -1,0 +1,39 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/payment_db
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+
+    kafka:
+      bootstrap-servers: localhost:9093
+      consumer:
+        group-id: payment-service-group
+        auto-offset-reset: earliest
+        key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+        value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+        properties:
+          spring:
+            json:
+              trusted:
+                packages: "*"
+      producer:
+        key-serializer: org.apache.kafka.common.serialization.StringSerializer
+        value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+  application:
+    name: payment-service
+
+
+server:
+  port: 8083
+
+razorpay:
+  key-id: rzp_xxxxxx
+  key-secret:
+  webhook-secret:
+
+management:
+  endpoints:
+    web:
+      exposure: health , info
